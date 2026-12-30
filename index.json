@@ -3892,6 +3892,22 @@
           "render": "kling4Created"
         },
         {
+          "method": "POST",
+          "path": "/text-to-video/kling-4.5-preview",
+          "type": "submit",
+          "action": "text_to_video",
+          "decode": "kling45TextToVideo",
+          "render": "kling4Created"
+        },
+        {
+          "method": "POST",
+          "path": "/image-to-video/kling-4.5-preview",
+          "type": "submit",
+          "action": "image_to_video",
+          "decode": "kling45ImageToVideo",
+          "render": "kling4Created"
+        },
+        {
           "method": "GET",
           "path": "/tasks",
           "type": "query",
@@ -3958,6 +3974,18 @@
           "facts": {
             "units": 18
           }
+        },
+        {
+          "label": "4.5 preview 480p 10s",
+          "facts": {
+            "units": 4.2
+          }
+        },
+        {
+          "label": "4.5 preview 1080p 10s",
+          "facts": {
+            "units": 15.7
+          }
         }
       ],
       "usageProfiles": null,
@@ -3968,13 +3996,41 @@
         "kling-v2-5-turbo",
         "kling-v2-6",
         "kling-v3",
-        "kling-4.0"
+        "kling-4.0",
+        "kling-4.5-preview"
       ],
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.2.1",
+      "latest": "1.2.2",
       "versions": [
+        {
+          "version": "1.2.2",
+          "path": "plugins/tasks/kling/1.2.2/plugin.js",
+          "sha256": "58261593deedf77c26be9f067eee5e4d72682735afc173339272db1c4256245e",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/kling/README.md",
+            "sha256": "dab5e01ccd18878d0dbcf178aa692618b4cf948d0ac9def4c601ef8bae1e8df3",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/kling/README.zh-CN.md",
+                "sha256": "84664d1b0fd32eec6a95a5485bd700f0a4343373d320b66eb53d76cbbc80258e"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/kling/1.2.2/CHANGELOG.md",
+            "sha256": "bdd56cb15408c0580dec9ec8791ae052ee73008cc18bacfbebc3f4f7c46a0c58",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/kling/1.2.2/CHANGELOG.zh-CN.md",
+                "sha256": "03e22cb974042a04050bbe35ae61e05003c67230965c3ea07a1379f3b7954238"
+              }
+            }
+          }
+        },
         {
           "version": "1.2.1",
           "path": "plugins/tasks/kling/1.2.1/plugin.js",
@@ -3983,11 +4039,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
+            "sha256": "dab5e01ccd18878d0dbcf178aa692618b4cf948d0ac9def4c601ef8bae1e8df3",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
+                "sha256": "84664d1b0fd32eec6a95a5485bd700f0a4343373d320b66eb53d76cbbc80258e"
               }
             }
           },
@@ -4010,11 +4066,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
+            "sha256": "dab5e01ccd18878d0dbcf178aa692618b4cf948d0ac9def4c601ef8bae1e8df3",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
+                "sha256": "84664d1b0fd32eec6a95a5485bd700f0a4343373d320b66eb53d76cbbc80258e"
               }
             }
           },
@@ -4037,11 +4093,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
+            "sha256": "dab5e01ccd18878d0dbcf178aa692618b4cf948d0ac9def4c601ef8bae1e8df3",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
+                "sha256": "84664d1b0fd32eec6a95a5485bd700f0a4343373d320b66eb53d76cbbc80258e"
               }
             }
           },
@@ -4064,11 +4120,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
+            "sha256": "dab5e01ccd18878d0dbcf178aa692618b4cf948d0ac9def4c601ef8bae1e8df3",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
+                "sha256": "84664d1b0fd32eec6a95a5485bd700f0a4343373d320b66eb53d76cbbc80258e"
               }
             }
           },
@@ -4091,11 +4147,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
+            "sha256": "dab5e01ccd18878d0dbcf178aa692618b4cf948d0ac9def4c601ef8bae1e8df3",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
+                "sha256": "84664d1b0fd32eec6a95a5485bd700f0a4343373d320b66eb53d76cbbc80258e"
               }
             }
           }
@@ -4108,11 +4164,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
+            "sha256": "dab5e01ccd18878d0dbcf178aa692618b4cf948d0ac9def4c601ef8bae1e8df3",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
+                "sha256": "84664d1b0fd32eec6a95a5485bd700f0a4343373d320b66eb53d76cbbc80258e"
               }
             }
           }
@@ -4125,11 +4181,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/kling/README.md",
-            "sha256": "9e750bf6d3758ed6425fab14b1aba01d0aa125500b79df4528863256845dca53",
+            "sha256": "dab5e01ccd18878d0dbcf178aa692618b4cf948d0ac9def4c601ef8bae1e8df3",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/kling/README.zh-CN.md",
-                "sha256": "aa7354271cc043e90bc93566e76c030bf882a8757f5fbcd75ec6096569d876f7"
+                "sha256": "84664d1b0fd32eec6a95a5485bd700f0a4343373d320b66eb53d76cbbc80258e"
               }
             }
           }

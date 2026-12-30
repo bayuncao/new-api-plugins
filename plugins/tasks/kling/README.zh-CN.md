@@ -3,15 +3,15 @@ locale: zh-CN
 ---
 # Kling
 
-使用快手可灵（含可灵 4.0），根据文字描述或图片生成视频。
+使用快手可灵（含可灵 4.0 与可灵 4.5 preview），根据文字描述或图片生成视频。
 
 ## 渠道设置
 
 - 渠道类型选 Kling (50)。
-- 密钥填可灵开发者平台的 AccessKey 和 SecretKey，格式为 `AccessKey|SecretKey`。也可以直接填可灵签发的单个 API Key。
+- 密钥填可灵开发者平台的 AccessKey 和 SecretKey，格式为 `AccessKey|SecretKey`；也可以直接填单个 Bearer API Key（含以 `sk-` 开头的第三方可灵原生接口令牌）。
 - API 地址留空时使用 `https://api.klingai.com`。
 - 如果上游是另一台 New API 网关，渠道类型选 New API (60)，填写该网关的地址和它的令牌。上游网关也需要安装本插件。
-- Kling 渠道的密钥以 `sk-` 开头时，插件会把它当作另一台 New API 网关的令牌，请求发往渠道的 API 地址。
+- 在不支持 New API (60) 任务插件渠道的旧版网关上，Kling (50) 渠道以 `sk-` 开头的密钥会被当作另一台 New API 网关的令牌并自动加 `/kling` 前缀。
 
 ## 模型与接口
 
@@ -22,9 +22,10 @@ locale: zh-CN
 | `POST /v1/videos/text2video`、`POST /v1/videos/image2video` | 用可灵原生请求体生成视频，必须带 `model_name`。 | `kling-v2-5-turbo`、`kling-v2-6`、`kling-v3` |
 | `GET /v1/videos/text2video/{task_id}`、`GET /v1/videos/image2video/{task_id}` | 查询任务。 | `kling-v2-5-turbo`、`kling-v2-6`、`kling-v3` |
 | `POST /text-to-video/kling-4.0`、`POST /image-to-video/kling-4.0`、`POST /omni-video/kling-4.0` | 用可灵原生请求体生成可灵 4.0 视频。 | `kling-4.0` |
-| `GET /tasks?task_ids={task_id}` | 查询可灵 4.0 任务。 | `kling-4.0` |
+| `POST /text-to-video/kling-4.5-preview`、`POST /image-to-video/kling-4.5-preview` | 用可灵原生请求体生成可灵 4.5 preview 视频。 | `kling-4.5-preview` |
+| `GET /tasks?task_ids={task_id}` | 查询可灵 4.0 或可灵 4.5 preview 任务。 | `kling-4.0`、`kling-4.5-preview` |
 
-支持的模型有 `kling-v2-5-turbo`、`kling-v2-6`、`kling-v3` 和 `kling-4.0`。
+支持的模型有 `kling-v2-5-turbo`、`kling-v2-6`、`kling-v3`、`kling-4.0` 和 `kling-4.5-preview`。
 
 客户端轮询 `GET /v1/videos/{task_id}` 查看任务状态，完成后从 `GET /v1/videos/{task_id}/content` 下载视频。
 Responses 的结果里带有网关提供的视频链接。后台调用的结果用 `GET /v1/responses/{response_id}` 查询。
@@ -36,7 +37,8 @@ Responses 的结果里带有网关提供的视频链接。后台调用的结果�
 
 - 任务开始时，网关先按预估量预扣。`kling-v2-5-turbo`、`kling-v2-6` 和 `kling-v3` 的预估依据模型、`mode`、时长、原生音频（`sound: "on"`）和参考音色（`voice_list`），未填时长时按 5 秒计。
 - 可灵 4.0 的预估依据时长、分辨率和是否有输入视频，未填时长时按 30 秒预扣。
-- 视频生成后，按可灵返回的实际扣减单位数结算。可灵 4.0 任务没有返回扣减记录时，按可灵返回的视频时长结算。
+- `kling-4.5-preview` 的预估仅依据输出时长与分辨率（`480p` 或默认 `1080p`），无输入视频计费项；未填时长时按 30 秒预扣。
+- 视频生成后，`kling-v2-5-turbo`、`kling-v2-6`、`kling-v3` 和 `kling-4.0` 按可灵返回的实际扣减单位数结算（可灵 4.0 缺少扣减记录时按返回的视频时长结算）。`kling-4.5-preview` 优先按 `usage.output_duration` 结算，其次按 `unit` 扣减记录，最后按返回视频的 `duration` 结算，不使用现金 `list_price`。
 
 ## 示例
 
@@ -59,8 +61,8 @@ curl -o video.mp4 https://your-gateway.example.com/v1/videos/{task_id}/content \
 
 ## 限制
 
-- 时长必须是整数秒。可灵 4.0 支持 3 到 30 秒，其他模型的时长由可灵校验。
+- 时长必须是整数秒。可灵 4.0 支持 3 到 30 秒，`kling-4.5-preview` 支持 3 到 45 秒，其他模型的时长由可灵校验。
 - 请求未填 `mode` 时按 `std` 处理。
-- `size` 写成“宽x高”。文生视频时取最接近的可用比例。所有模型都支持 16:9、9:16 和 1:1，可灵 4.0 还支持 21:9、4:3 和 3:4。可灵 4.0 的分辨率由短边决定，短边小于 900 像素时为 720p，达到 900 像素时为 1080p。
+- `size` 写成“宽x高”。文生视频时取最接近的可用比例。所有模型都支持 16:9、9:16 和 1:1，可灵 4.0 和 `kling-4.5-preview` 还支持 21:9、4:3 和 3:4。可灵 4.0 的分辨率由短边决定，短边小于 900 像素时为 720p，达到 900 像素时为 1080p。`kling-4.5-preview` 短边小于 780 像素时为 480p，达到 780 像素时为 1080p；显式传 `resolution` 时仅支持 `480p` 或 `1080p`。
 - 上传的 `input_reference` 文件不超过 10 MiB。
 - 带 `callback_url` 或 `external_task_id` 的请求会被拒绝，请改为轮询任务。
